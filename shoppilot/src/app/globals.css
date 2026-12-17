@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * ShopPilot AI — design tokens.
+ * Les couleurs sont des variables CSS : un futur thème sombre n'aura qu'à
+ * redéfinir ces variables sous [data-theme="dark"], sans toucher aux composants.
+ */
+:root {
+  --sp-background: #f8fafc;
+  --sp-foreground: #111827;
+  --sp-card: #ffffff;
+  --sp-muted: #f1f5f9;
+  --sp-muted-foreground: #64748b;
+  --sp-border: #e2e8f0;
+
+  --sp-primary: #635bff;
+  --sp-primary-hover: #5147f5;
+  --sp-primary-soft: #efeeff;
+  --sp-primary-foreground: #ffffff;
+
+  --sp-sidebar: #111827;
+  --sp-sidebar-foreground: #cbd5e1;
+  --sp-sidebar-muted: #1f2937;
+  --sp-sidebar-border: #1f2937;
+
+  --sp-success: #16a34a;
+  --sp-success-soft: #dcfce7;
+  --sp-warning: #f59e0b;
+  --sp-warning-soft: #fef3c7;
+  --sp-danger: #ef4444;
+  --sp-danger-soft: #fee2e2;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--sp-background);
+  --color-foreground: var(--sp-foreground);
+  --color-card: var(--sp-card);
+  --color-muted: var(--sp-muted);
+  --color-muted-foreground: var(--sp-muted-foreground);
+  --color-border: var(--sp-border);
+  --color-input: var(--sp-border);
+  --color-ring: var(--sp-primary);
+
+  --color-primary: var(--sp-primary);
+  --color-primary-hover: var(--sp-primary-hover);
+  --color-primary-soft: var(--sp-primary-soft);
+  --color-primary-foreground: var(--sp-primary-foreground);
+
+  --color-sidebar: var(--sp-sidebar);
+  --color-sidebar-foreground: var(--sp-sidebar-foreground);
+  --color-sidebar-muted: var(--sp-sidebar-muted);
+  --color-sidebar-border: var(--sp-sidebar-border);
+
+  --color-success: var(--sp-success);
+  --color-success-soft: var(--sp-success-soft);
+  --color-warning: var(--sp-warning);
+  --color-warning-soft: var(--sp-warning-soft);
+  --color-danger: var(--sp-danger);
+  --color-danger-soft: var(--sp-danger-soft);
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 1px rgba(17, 24, 39, 0.02);
+  --shadow-elevated: 0 10px 30px -12px rgba(17, 24, 39, 0.18);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+::selection {
+  background: #d9d6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
