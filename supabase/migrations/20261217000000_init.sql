@@ -473,3 +473,7 @@ create policy quotes_files_insert on storage.objects for insert with check (
 create policy quotes_files_delete on storage.objects for delete using (
   bucket_id = 'quotes' and public.is_org_member(((storage.foldername(name))[1])::uuid)
 );
+-- Nécessaire pour remplacer un PDF existant (upload avec upsert)
+create policy quotes_files_update on storage.objects for update
+  using (bucket_id = 'quotes' and public.is_org_member(((storage.foldername(name))[1])::uuid))
+  with check (bucket_id = 'quotes' and public.is_org_member(((storage.foldername(name))[1])::uuid));
