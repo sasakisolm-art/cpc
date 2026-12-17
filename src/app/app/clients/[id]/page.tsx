@@ -126,7 +126,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                     <TH>Référence</TH>
                     <TH>Objet</TH>
                     <TH className="text-right">Montant</TH>
-                    <TH>Émis le</TH>
+                    <TH className="whitespace-nowrap">Émis le</TH>
                     <TH>Statut</TH>
                     <TH />
                   </TR>
@@ -134,10 +134,10 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                 <TBody>
                   {(quotes as Quote[]).map((q) => (
                     <TR key={q.id}>
-                      <TD><Link href={`/app/devis/${q.id}`} className="font-medium text-primary hover:underline">{q.reference}</Link></TD>
+                      <TD className="whitespace-nowrap"><Link href={`/app/devis/${q.id}`} className="font-medium text-primary hover:underline">{q.reference}</Link></TD>
                       <TD className="max-w-[220px] truncate">{q.title}</TD>
-                      <TD className="text-right tabular-nums">{formatCurrency(q.amount)}</TD>
-                      <TD className="text-muted-foreground">{formatDate(q.issued_at)}</TD>
+                      <TD className="whitespace-nowrap text-right tabular-nums">{formatCurrency(q.amount)}</TD>
+                      <TD className="whitespace-nowrap text-muted-foreground">{formatDate(q.issued_at)}</TD>
                       <TD><QuoteStatusBadge status={q.status} /></TD>
                       <TD className="text-right">
                         {FOLLOWUP_ELIGIBLE_STATUSES.includes(q.status) && (

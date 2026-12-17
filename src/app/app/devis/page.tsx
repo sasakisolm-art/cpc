@@ -131,7 +131,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                       <TD className="max-w-[220px] truncate text-muted-foreground">{x.title}</TD>
                       <TD className="text-right tabular-nums">{formatCurrency(x.amount)}</TD>
                       <TD className="text-muted-foreground">{formatDate(x.issued_at)}</TD>
-                      <TD className={x.valid_until && x.valid_until < today ? "text-danger" : "text-muted-foreground"}>{formatDate(x.valid_until)}</TD>
+                      <TD className={x.valid_until && x.valid_until < today && FOLLOWUP_ELIGIBLE_STATUSES.includes(x.status) ? "text-danger" : "text-muted-foreground"}>{formatDate(x.valid_until)}</TD>
                       <TD>
                         <QuoteStatusBadge status={x.status} />
                         {days !== null && FOLLOWUP_ELIGIBLE_STATUSES.includes(x.status) && <div className="mt-0.5 text-xs text-muted-foreground">J+{days}</div>}

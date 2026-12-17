@@ -92,7 +92,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
                 <dt className="text-muted-foreground">Envoyé le</dt>
                 <dd>{formatDate(quote.sent_at)}</dd>
                 <dt className="text-muted-foreground">Valable jusqu&apos;au</dt>
-                <dd className={quote.valid_until && quote.valid_until < today ? "text-danger" : ""}>{formatDate(quote.valid_until)}</dd>
+                <dd className={quote.valid_until && quote.valid_until < today && open ? "text-danger" : ""}>{formatDate(quote.valid_until)}</dd>
                 {open && days !== null && (
                   <>
                     <dt className="text-muted-foreground">Sans réponse</dt>
@@ -135,7 +135,7 @@ export default async function QuoteDetailPage({ params }: { params: Promise<{ id
                   return (
                     <li key={s.id} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
                       <span>Étape {s.position} · J+{s.delay_days}</span>
-                      {done ? <Badge variant="success">Envoyée</Badge> : !s.enabled ? <Badge variant="neutral">Désactivée</Badge> : !open ? <Badge variant="neutral">Sans objet</Badge> : quote.sent_at && <Badge variant="warning">Prévue vers le {formatDate(new Date(new Date(`${quote.sent_at}T12:00:00`).getTime() + s.delay_days * 86_400_000))}</Badge>}
+                      {done ? <Badge variant="success">Envoyée</Badge> : !s.enabled ? <Badge variant="neutral">Désactivée</Badge> : !open ? <Badge variant="neutral">Sans objet</Badge> : quote.sent_at && (() => { const due = new Date(Date.parse(`${quote.sent_at}T12:00:00Z`) + s.delay_days * 86_400_000).toISOString().slice(0, 10); return due <= today ? <Badge variant="warning">{automationActive && quote.automation_enabled ? "Au prochain passage" : "Échéance dépassée"}</Badge> : <Badge variant="neutral">Prévue le {formatDate(due)}</Badge>; })()}
                     </li>
                   );
                 })}

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, Loader2, Pencil, Send, Sparkles } from "lucide-react";
+import { Eye, Loader2, Pencil, Send, ShieldOff, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -48,6 +48,13 @@ export function FollowupDialog({
   const [preview, setPreview] = useState(false);
   const [loading, startLoading] = useTransition();
   const [sending, startSending] = useTransition();
+
+  if (quote.doNotContact && !trigger)
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-danger-soft px-2 py-1 text-xs font-medium text-red-700" title="Ce client a demandé à ne plus être contacté">
+        <ShieldOff className="size-3" /> Ne pas contacter
+      </span>
+    );
 
   const blocked = quote.doNotContact ? "Ce client a demandé à ne plus être contacté." : !quote.clientEmail ? "Ce client n'a pas d'adresse email." : null;
 
